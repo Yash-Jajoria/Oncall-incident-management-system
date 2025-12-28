@@ -1,127 +1,122 @@
-# On-Call Incident Management System
+🖥️ Frontend – On-Call Incident Management System
 
-A minimal on-call incident management system inspired by tools like PagerDuty.  
-This project demonstrates core incident response mechanics including on-call scheduling, incident triggering, alert routing, escalation, and lifecycle management.
+This is the React frontend for the On-Call Incident Management System.
+It provides a simple dashboard to interact with backend APIs and demonstrate the complete incident lifecycle.
 
----
+✨ Features
 
-## Features
+- Create users and services
+- Assign on-call ownership
+- Trigger incidents
+- Acknowledge incidents
+- Resolve incidents
+- Display generated IDs for tracking
 
-- Define on-call ownership for services
-- Trigger incidents manually via UI or API
-- Route alerts to the correct on-call engineer
-- Track incident lifecycle (Triggered → Acknowledged → Resolved)
-- Mock alerting and escalation
-- Simple React dashboard
+The UI is intentionally minimal to keep focus on system design and backend logic.
 
----
+🏗️ Tech Stack
 
-## Architecture
+- React (Create React App)
+- JavaScript (ES6+)
+- Fetch API
+- Plain CSS (no UI framework)
 
-Frontend (React)
-|
-| REST APIs
-|
-Backend (Node.js + Express)
-|
-SQLite Database
+📂 Folder Structure
+frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── api.js          # Backend API wrapper
+│   ├── App.js          # Main UI component
+│   ├── styles.css      # Global styles
+│   └── index.js        # React entry point
+├── package.json
+└── README.md
 
+⚙️ Setup & Run
+Prerequisites
 
+Node.js v18+ recommended
 
+Backend running on http://localhost:3000
 
-- Frontend runs on `localhost:3001`
-- Backend runs on `localhost:3000`
-- Alerts are mocked using console logs
-
----
-
-## Tech Stack
-
-- Backend: Node.js, Express
-- Database: SQLite
-- Frontend: React
-- API Testing: Postman
-
----
-
-## Setup Instructions
-
-### Backend
-```bash
-cd backend
+Install Dependencies
 npm install
+
+Start Frontend
 npm start
 
 
-## design 
-## Overview
-This system models a simplified incident response workflow similar to PagerDuty, focusing on clarity and correctness rather than scale.
+Runs at:
 
----
+http://localhost:3001
 
-## Core Components
+🔌 Backend Integration
 
-### 1. Backend
-Responsible for:
-- On-call resolution
-- Incident lifecycle management
-- Alert routing and escalation
+The frontend communicates with the backend via REST APIs.
 
-### 2. Frontend
-A lightweight React dashboard used to:
-- Trigger incidents
-- Visualize incident state
-- Interact with backend APIs
+API Configuration
 
----
+src/api.js
 
-## Data Model
+export async function api(endpoint, method = "GET", body) {
+  const res = await fetch(endpoint, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : null
+  });
+  return res.json();
+}
 
-### Entities
-- User
-- Service
-- OnCallSchedule
-- Incident
+Proxy Setup
 
-The system uses normalized relational tables to maintain clarity and extensibility.
+package.json
 
----
-
-## Incident Lifecycle
-
-TRIGGERED → ACKNOWLEDGED → RESOLVED
+"proxy": "http://localhost:3000"
 
 
-Each transition is handled via explicit APIs.
+This avoids CORS issues during local development.
 
----
+🧪 Usage Flow
 
-## Alerting Strategy
+- Create a user
+- Create a service
+- Assign the user as on-call
+- Trigger an incident
+- Acknowledge the incident
+- Resolve the incident
 
-Alerts are mocked using console logs.  
-This design allows easy future integration with real notification services.
+All actions invoke backend APIs and display returned IDs.
 
----
+🎨 UI Design Philosophy
 
-## Trade-offs
+- Card-based layout
+- Clear separation of setup and incident lifecycle
+- Minimal visual noise
+- Easy to demo and explain
+- This mirrors real-world internal tooling dashboards.
 
-| Decision | Reason |
-|--------|--------|
-| SQLite | Zero configuration |
-| Mock alerts | Explicitly allowed |
-| Time windows | Simpler than rotations |
-| REST APIs | Clarity & debuggability |
+⚠️ Known Limitations
 
----
+- No authentication
+- No incident history list
+- No real notifications (alerts are mocked)
+- Single on-call user per service
 
-## Failure Handling
+🔮 Future Improvements
 
-- Incident created even if no on-call user exists
-- Escalation simulated if not acknowledged
-- Duplicate ACKs allowed (known limitation)
+Incident list & status badges
 
----
+- Auto refresh / polling
+- Authentication
+- Dark mode
+- Slack / Email notifications
 
-## Conclusion
-The design prioritizes simplicity, extensibility, and clean system thinking.
+🧠 Notes for Evaluators
 
+This frontend is designed to support and demonstrate backend system behavior, not to be a production UI.
+Focus is on correctness, clarity, and end-to-end flow.
+
+👤 Author
+
+Yash Jajoria
